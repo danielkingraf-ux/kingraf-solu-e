@@ -17,7 +17,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: 'inline',
+      // O registro e feito em src/atualizacao.ts, que tambem procura versao
+      // nova quando o app volta para a frente e recarrega sozinho.
+      injectRegister: false,
       includeAssets: ['favicon.png', 'apple-touch-icon.png', 'pwa-192.png', 'pwa-512.png'],
       manifest: {
         name: 'KINGRAF - Plataforma de Producao',

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './atualizacao'
 import App from './App.tsx'
 
 console.log('🚀 Iniciando aplicação React...')
