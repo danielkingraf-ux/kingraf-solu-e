@@ -33,3 +33,6 @@ dist-ssr
 
 # Claude Code (config local de dev)
 .claude/
+
+# Cloudflare wrangler
+.wrangler
