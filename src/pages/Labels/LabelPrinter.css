@@ -652,9 +652,9 @@
 
     .label-mockup {
         box-shadow: none;
-        /* Tamanho real vem de .label-mockup.a4-page-preview (200 x 285 mm). */
+        /* Tamanho real vem de .label-mockup.a4-page-preview (200 x 266 mm). */
         width: 200mm;
-        height: 285mm;
+        height: 266mm;
         border: none;
         padding: 15mm;
         margin: 0;
@@ -946,13 +946,16 @@
    conteudo inteiro para caber. Mesmo tamanho na tela e no papel: o
    .a4-page-preview do BoxLabel.css punha min-height 297mm na tela e
    'auto' na impressao, e a conta da tela nao valia no papel. */
-/* 200 x 285 mm, a 5 mm da borda da A4 (210 x 297): folga de 5-6 mm em volta.
-   Era 210 x 295 colado no canto, com 2 mm de sobra: margem que o driver da
-   impressora impoe ou 1px de arredondamento jogavam uma 2a folha. O mesmo
-   tamanho na tela e no papel, para a reducao calculada na tela valer. */
+/* 200 x 266 mm, a 5 mm da borda: cabe em A4 (210 x 297) E em Carta/Letter
+   (216 x 279). Quando o destino e uma impressora do Windows (inclusive o
+   "Microsoft Print to PDF"), o navegador usa o papel do driver e ignora o
+   @page A4, e muito driver vem em Carta: com 285 mm o codigo de barras caia
+   na 2a folha. O mesmo tamanho na tela e no papel, para a reducao calculada
+   na tela valer. A etiqueta de informacao (8 por folha) tem o proprio
+   tamanho, em A4, porque o papel dela ja vem cortado. */
 .label-mockup.a4-page-preview {
     width: 200mm;
-    height: 285mm;
+    height: 266mm;
     min-height: 0;
     overflow: hidden;
 }
@@ -969,10 +972,18 @@
 
     .label-printer-container { page: etiqueta; }
 
-    /* Uma folha e so: nada da pagina passa da A4, nem em branco. So quando a
-       etiqueta de palete esta na tela (a de caixa tem regras proprias). */
-    html:has(#printable-label),
-    body:has(#printable-label) {
+    /* Uma folha e so: nada da pagina passa do papel, nem em branco. Palete:
+       ate 272 mm (cabe na Carta); informacao: ate 296 mm (so A4). A etiqueta
+       de caixa tem regras proprias. */
+    html:has(#printable-label.model-pallet),
+    body:has(#printable-label.model-pallet) {
+        height: 272mm !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    html:has(#printable-label.info-folha),
+    body:has(#printable-label.info-folha) {
         height: 296mm !important;
         min-height: 0 !important;
         overflow: hidden !important;
